@@ -13,7 +13,7 @@ window.STORY = {
         neutral: "assets/mira-neutral.png", happy: "assets/mira-happy.png", worried: "assets/mira-worried.png", surprised: "assets/mira-surprised.png", determined: "assets/mira-determined.png"
       }
     },
-    lev: { name: "Лев", role: "механик", portrait: "assets/lev.svg", tone: "slate" },
+    lev: { name: "Лев", role: "механик", portrait: "assets/lev.png", tone: "slate" },
     control: { name: "Город", role: "автоматическая диспетчерская", portrait: "", tone: "amber" }
   },
   nodes: {

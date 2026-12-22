@@ -66,6 +66,7 @@ function render() {
   const character = window.STORY.characters[line.speaker] || window.STORY.characters.nika;
   activeLineId = line.id;
   $("scene-kicker").textContent = `${node.location} · ${node.time}`;
+  $("scene-frame").dataset.location = node.locationId || "square";
   $("scene-title").textContent = node.title;
   $("scene-atmosphere").textContent = node.atmosphere;
   $("speaker-label").textContent = character.name;
@@ -178,6 +179,7 @@ function resolveEnding() {
 function renderEnding() {
   const ending = window.STORY.endings[state.ending || "loop"];
   $("scene-kicker").textContent = `${ending.location} · ${ending.time}`;
+  $("scene-frame").dataset.location = ending.location === "Кафе «Север»" ? "cafe" : ending.location === "Остановка" ? "stop" : ending.location === "Мастерская" || ending.location === "Диспетчерская" ? "workshop" : "square";
   $("scene-title").textContent = ending.title;
   $("scene-atmosphere").textContent = ending.atmosphere;
   $("speaker-label").textContent = window.STORY.characters[ending.speaker].name;

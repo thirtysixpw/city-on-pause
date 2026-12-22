@@ -14,6 +14,8 @@
 | AI-008 | VN runtime | Codex | Добавить reader-системы | Точная позиция, backlog, skip-read-only, auto-forward | Принято | `app.js`, `story.js` |
 | AI-009 | Перерисовка | imagegen | Заменить геометрические placeholder-портреты на милые anime visual-novel иллюстрации | Ника и Мира получили прозрачные растровые портреты | Принято | `assets/nika.png`, `assets/mira.png` |
 | AI-010 | Реакции | imagegen | Подготовить neutral, happy, worried, surprised и determined для ключевых героинь | Для Ники и Миры подготовлены 10 отдельных прозрачных PNG-спрайтов и подключены через `expressionPlan` | Принято | `assets/*-*.png`, `story.js`, `app.js` |
+| AI-011 | Фоны | imagegen + Codex | Подготовить и подключить локальные фоны сцен | Все четыре локации получили разные локальные растровые фоны. Для сцен добавлен затемняющий слой | Принято | `assets/backgrounds/*.png`, `styles.css`, `app.js` |
+| AI-012 | Портрет второстепенного героя | imagegen + Codex | Убрать геометрический placeholder Льва | Лев получил прозрачный anime-style PNG-портрет механика и подключён вместо legacy SVG | Принято | `assets/lev.png`, `story.js` |
 
 ## Что добавить при следующих итерациях
 
