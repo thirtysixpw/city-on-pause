@@ -82,7 +82,9 @@ function render() {
 }
 
 function renderCharacters(characterIds, node = {}, line = {}) {
-  $("character-stage").replaceChildren(...characterIds.map(id => {
+  const stage = $("character-stage");
+  stage.dataset.count = String(characterIds.length);
+  stage.replaceChildren(...characterIds.map(id => {
     const character = window.STORY.characters[id];
     if (!character?.portrait) return document.createElement("span");
     const expression = id === line.speaker ? (line.expression || node.expressions?.[id] || "neutral") : (node.expressions?.[id] || "neutral");
