@@ -30,6 +30,8 @@ https://github.com/thirtysixpw/city-on-pause
 - Программа и методика испытаний: `https://github.com/thirtysixpw/city-on-pause/blob/main/reports/test-methodology.pdf`
 - Google Документ: `вставить ссылку на Google Документ с идеей проекта`
 
+Исходники LaTeX и список незаполненных данных: `https://github.com/thirtysixpw/city-on-pause/tree/main/reports`
+
 ## Материалы проекта для приложений
 
 - Журнал применения генеративного ИИ: https://github.com/thirtysixpw/city-on-pause/blob/main/docs/ai-development-log.md
