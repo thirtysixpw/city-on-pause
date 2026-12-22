@@ -22,6 +22,27 @@ let activeLineId = null;
 let toastTimer = null;
 
 const $ = (id) => document.getElementById(id);
+const startScreen = $("start-screen");
+
+function hasSavedProgress() {
+  return Boolean(state.history.length || state.cycle > 1 || state.lineIndex > 0 || state.nodeId !== "intro" || state.ending);
+}
+
+function closeStartScreen() {
+  if (!startScreen) return;
+  startScreen.classList.add("is-hidden");
+  startScreen.setAttribute("aria-hidden", "true");
+  document.body.classList.remove("start-locked");
+  window.setTimeout(() => $("advance-line")?.focus(), 0);
+}
+
+function configureStartScreen() {
+  if (!startScreen) return;
+  startScreen.setAttribute("aria-hidden", "false");
+  document.body.classList.add("start-locked");
+  $("start-continue").hidden = !hasSavedProgress();
+  window.setTimeout(() => $(hasSavedProgress() ? "start-continue" : "start-new")?.focus(), 0);
+}
 
 function toast(message) {
   const element = $("toast");
@@ -251,7 +272,7 @@ function renderEnding() {
 
 function clearTimers() { if (revealTimer) window.clearInterval(revealTimer); if (autoTimer) window.clearTimeout(autoTimer); revealTimer = null; autoTimer = null; }
 
-function resetGame() { clearTimers(); state = defaultState(); persist(false); $("finish-loop").textContent = "Завершить цикл"; render(); toast("Новая игра начата"); }
+function resetGame() { clearTimers(); state = defaultState(); persist(false); $("finish-loop").textContent = "Завершить цикл"; render(); closeStartScreen(); toast("Новая игра начата"); }
 
 function renderBacklog() {
   const list = $("backlog-list");
@@ -272,12 +293,14 @@ $("skip-line").addEventListener("click", () => {
     advance();
   }
 });
-$("toggle-auto").addEventListener("click", () => { state.settings.autoForward = !state.settings.autoForward; $("toggle-auto").classList.toggle("is-active", state.settings.autoForward); persist(false); toast(state.settings.autoForward ? "Авто включён" : "Авто выключен"); if (state.settings.autoForward && revealed && state.lineIndex < currentNode().lines.length - 1) autoTimer = window.setTimeout(advance, autoDelay(currentLine().text)); });
+$("toggle-auto").addEventListener("click", () => { state.settings.autoForward = !state.settings.autoForward; $("toggle-auto").classList.toggle("is-active", state.settings.autoForward); $("auto-forward").checked = state.settings.autoForward; persist(false); toast(state.settings.autoForward ? "Авто включён" : "Авто выключен"); if (state.settings.autoForward && revealed && state.lineIndex < currentNode().lines.length - 1) autoTimer = window.setTimeout(advance, autoDelay(currentLine().text)); });
 $("finish-loop").addEventListener("click", () => state.ending ? resetGame() : finishLoop());
 $("reset-game").addEventListener("click", resetGame);
 $("save-game").addEventListener("click", () => persist(true));
 $("open-backlog").addEventListener("click", () => openDrawer("backlog-drawer"));
 $("open-settings").addEventListener("click", () => openDrawer("settings-drawer"));
+$("start-new").addEventListener("click", resetGame);
+$("start-continue").addEventListener("click", closeStartScreen);
 document.querySelectorAll("[data-close]").forEach(button => button.addEventListener("click", () => closeDrawer(button.dataset.close)));
 document.querySelectorAll(".drawer").forEach(drawer => drawer.addEventListener("click", event => { if (event.target === drawer) closeDrawer(drawer.id); }));
 
@@ -285,6 +308,7 @@ $("text-speed").value = String(state.settings.textSpeed); $("auto-forward").chec
 $("text-speed").addEventListener("change", event => { state.settings.textSpeed = Number(event.target.value); persist(false); render(); });
 $("auto-forward").addEventListener("change", event => { state.settings.autoForward = event.target.checked; $("toggle-auto").classList.toggle("is-active", state.settings.autoForward); persist(false); });
 $("skip-read").addEventListener("change", event => { state.settings.skipRead = event.target.checked; persist(false); render(); });
-document.addEventListener("keydown", event => { if (["INPUT", "SELECT", "TEXTAREA"].includes(document.activeElement?.tagName)) return; if (event.key === " " || event.key === "Enter") { event.preventDefault(); state.ending ? resetGame() : advance(); } if (event.key.toLowerCase() === "s") persist(true); if (event.key.toLowerCase() === "h") openDrawer("backlog-drawer"); if (event.key === "Escape") document.querySelectorAll(".drawer.is-open").forEach(drawer => closeDrawer(drawer.id)); });
+document.addEventListener("keydown", event => { if (startScreen && !startScreen.classList.contains("is-hidden")) return; if (["INPUT", "SELECT", "TEXTAREA"].includes(document.activeElement?.tagName)) return; if (event.key === " " || event.key === "Enter") { event.preventDefault(); state.ending ? resetGame() : advance(); } if (event.key.toLowerCase() === "s") persist(true); if (event.key.toLowerCase() === "h") openDrawer("backlog-drawer"); if (event.key === "Escape") document.querySelectorAll(".drawer.is-open").forEach(drawer => closeDrawer(drawer.id)); });
 
+configureStartScreen();
 render();
