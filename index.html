@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Город на паузе — локальная визуальная новелла с временной петлёй." />
+    <title>Город на паузе</title>
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <a class="brand" href="#top" aria-label="Город на паузе">
+          <span class="brand-mark" aria-hidden="true">◌</span>
+          <span>Город на паузе</span>
+        </a>
+        <div class="topbar-actions">
+          <span id="save-status" class="save-status" role="status">Локальная игра</span>
+          <button class="button button-quiet" id="open-backlog">История</button>
+          <button class="button button-quiet" id="open-settings">Настройки</button>
+          <button class="button button-quiet" id="save-game">Сохранить</button>
+        </div>
+      </header>
+
+      <main id="top" class="game-layout">
+        <section class="story-column" aria-label="Сцена визуальной новеллы">
+          <div class="scene-frame" id="scene-frame">
+            <div class="scene-grid" aria-hidden="true"></div>
+            <div class="scene-skyline" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+            <div class="scene-copy">
+              <p class="scene-kicker" id="scene-kicker">Площадь · 08:00</p>
+              <h1 id="scene-title">Город просыпается дважды</h1>
+              <p class="scene-atmosphere" id="scene-atmosphere">Светофор щёлкает, хотя улица ещё пуста.</p>
+            </div>
+            <div class="character-stage" id="character-stage" aria-label="Персонажи сцены"></div>
+            <div class="scene-signal" aria-hidden="true"><span class="signal-dot"></span><span>СИГНАЛ ОЖИДАНИЯ</span></div>
+          </div>
+
+          <article class="dialogue-panel" aria-live="polite">
+            <div class="speaker-row">
+              <span class="speaker-label" id="speaker-label">Ника</span>
+              <span class="dialogue-count" id="dialogue-count">Строка 001</span>
+            </div>
+            <p class="dialogue-text" id="dialogue-text"></p>
+            <div class="choice-list" id="choices" aria-label="Варианты выбора"></div>
+            <div class="dialogue-actions">
+              <button class="button button-primary" id="advance-line">Далее</button>
+              <div class="reader-actions">
+                <button class="button button-quiet" id="skip-line">Пропустить</button>
+                <button class="button button-quiet" id="toggle-auto">Авто</button>
+              </div>
+            </div>
+          </article>
+        </section>
+
+        <aside class="control-column" aria-label="Состояние истории">
+          <section class="loop-card">
+            <div class="section-heading"><span class="eyebrow">Временная петля</span><span class="loop-number" id="loop-number">01 / 03</span></div>
+            <div class="loop-track" aria-hidden="true"><span id="loop-progress"></span></div>
+            <p id="loop-copy">Первый проход. Пока город не знает, что повторяется.</p>
+          </section>
+
+          <section class="map-card">
+            <div class="section-heading"><span class="eyebrow">Маршрут утра</span><span class="map-time" id="map-time">08:00</span></div>
+            <div class="location-list" id="location-list" aria-label="Локации">
+              <div class="location active" data-location="square"><span>01</span>Площадь</div>
+              <div class="location" data-location="cafe"><span>02</span>Кафе «Север»</div>
+              <div class="location" data-location="stop"><span>03</span>Остановка</div>
+              <div class="location" data-location="workshop"><span>04</span>Мастерская</div>
+            </div>
+          </section>
+
+          <section class="memory-card">
+            <div class="section-heading"><span class="eyebrow">Память</span><span class="memory-count" id="memory-count">0 фактов</span></div>
+            <p id="journal-empty">Собранные факты переживут перезапуск.</p>
+            <ul id="journal-list" class="journal-list"></ul>
+          </section>
+
+          <button class="button button-primary full-width" id="finish-loop">Завершить цикл</button>
+          <button class="button button-quiet full-width" id="reset-game">Начать заново</button>
+          <p class="keyboard-note">Пробел продолжает сцену. <kbd>S</kbd> сохраняет. <kbd>H</kbd> открывает историю.</p>
+        </aside>
+      </main>
+    </div>
+
+    <div class="drawer" id="backlog-drawer" aria-hidden="true">
+      <div class="drawer-panel" role="dialog" aria-modal="true" aria-labelledby="backlog-title">
+        <div class="drawer-heading"><h2 id="backlog-title">История разговора</h2><button class="close-button" data-close="backlog-drawer" aria-label="Закрыть">×</button></div>
+        <div class="backlog-list" id="backlog-list"></div>
+      </div>
+    </div>
+
+    <div class="drawer" id="settings-drawer" aria-hidden="true">
+      <div class="drawer-panel settings-panel" role="dialog" aria-modal="true" aria-labelledby="settings-title">
+        <div class="drawer-heading"><h2 id="settings-title">Настройки чтения</h2><button class="close-button" data-close="settings-drawer" aria-label="Закрыть">×</button></div>
+        <label class="setting-row"><span>Скорость текста</span><select id="text-speed"><option value="0">Мгновенно</option><option value="28">Быстро</option><option value="48">Средне</option><option value="80">Медленно</option></select></label>
+        <label class="setting-row"><span>Автоматическое продолжение</span><input type="checkbox" id="auto-forward" /></label>
+        <label class="setting-row"><span>Пропускать прочитанные строки</span><input type="checkbox" id="skip-read" checked /></label>
+        <p class="settings-note">Пропуск останавливается на новых строках и всегда ждёт выбора игрока.</p>
+      </div>
+    </div>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <script src="story.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>

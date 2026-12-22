@@ -1,0 +1,19 @@
+{
+  "skills": {
+    "game-ui-frontend": {
+      "commit": "84267b5457bcc380c35113b68caf6599099c31b5",
+      "computedHash": "a306c0bb097a45e0e33128f033ce17caf0709b66c9bfe5660c98ceb87f00a5c9",
+      "skillPath": "plugins/game-studio/skills/game-ui-frontend/SKILL.md",
+      "source": "openai/plugins",
+      "sourceType": "github"
+    },
+    "visual-novel": {
+      "commit": "2edd54a2af7234030770e862b155057df79988be",
+      "computedHash": "9018900cb40b42f0bfcc20a463c1e872526c218f68170706034826ea80fb0720",
+      "skillPath": "skills/genres/visual-novel/SKILL.md",
+      "source": "gamedev-skills/awesome-gamedev-agent-skills",
+      "sourceType": "github"
+    }
+  },
+  "version": 2
+}

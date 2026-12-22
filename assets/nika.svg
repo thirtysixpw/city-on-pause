@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 520" role="img" aria-labelledby="title desc">
+  <title id="title">Ника</title>
+  <desc id="desc">Аниме-портрет Ники, курьера и главной героини.</desc>
+  <defs>
+    <linearGradient id="hair" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#b8f1e7"/><stop offset=".55" stop-color="#54a6b4"/><stop offset="1" stop-color="#295c7a"/></linearGradient>
+    <linearGradient id="coat" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#5f8da0"/><stop offset="1" stop-color="#263e5d"/></linearGradient>
+    <radialGradient id="eye"><stop stop-color="#d7ffff"/><stop offset=".35" stop-color="#61c9ce"/><stop offset="1" stop-color="#173b5a"/></radialGradient>
+  </defs>
+  <path d="M42 520c10-104 63-151 138-151s128 47 138 151" fill="url(#coat)" stroke="#132238" stroke-width="5"/>
+  <path d="M116 356h128v87c-37 28-91 28-128 0z" fill="#f0c3ad"/>
+  <path d="M115 349h130v92l-65 65-65-65z" fill="#eaf0ef" opacity=".96"/>
+  <path d="M112 365l68 82 68-82v73l-68 66-68-66z" fill="#f1b86a" opacity=".92"/>
+  <path d="M87 172c-2-90 40-137 96-137 64 0 104 49 90 142-8 60-48 119-90 119s-94-59-96-124z" fill="#f2c2aa" stroke="#15243a" stroke-width="5"/>
+  <path d="M86 181C67 82 109 18 187 27c74 8 103 65 88 145l-32-57c-22-32-51-43-88-43-28 0-50 13-69 37z" fill="url(#hair)" stroke="#15243a" stroke-width="6" stroke-linejoin="round"/>
+  <path d="M93 132c-16 27-17 72 15 113l19-75-3-49zM245 120l35 36c7 31-3 68-31 92l-15-72z" fill="#3a7e97" stroke="#15243a" stroke-width="5"/>
+  <path d="M108 119c19-5 39-18 57-40 12 23 39 37 74 41l-13 38c-14-22-31-34-51-34-23 0-42 13-56 36z" fill="#8fd7d1" opacity=".85"/>
+  <path d="M111 158c12-12 31-13 46 0" fill="none" stroke="#423043" stroke-width="6" stroke-linecap="round"/><path d="M187 158c13-13 33-12 45 0" fill="none" stroke="#423043" stroke-width="6" stroke-linecap="round"/>
+  <ellipse cx="137" cy="176" rx="20" ry="27" fill="url(#eye)" stroke="#243149" stroke-width="4"/><ellipse cx="207" cy="176" rx="20" ry="27" fill="url(#eye)" stroke="#243149" stroke-width="4"/>
+  <ellipse cx="131" cy="166" rx="6" ry="8" fill="#fff"/><ellipse cx="201" cy="166" rx="6" ry="8" fill="#fff"/><circle cx="146" cy="190" r="3" fill="#fff"/><circle cx="216" cy="190" r="3" fill="#fff"/>
+  <path d="M169 199c3 5 3 9 0 13" fill="none" stroke="#b26f71" stroke-width="3" stroke-linecap="round"/><path d="M153 229c11 10 24 10 36 0" fill="none" stroke="#b04f65" stroke-width="4" stroke-linecap="round"/>
+  <path d="M112 212c11 8 18 10 26 7M207 219c8 3 16 1 25-7" fill="none" stroke="#e88f92" stroke-width="5" opacity=".45" stroke-linecap="round"/>
+  <path d="M95 375c31-25 56-34 85-34s54 9 85 34l-19 23-66-29-66 29z" fill="#152a44" opacity=".9"/><circle cx="180" cy="376" r="12" fill="#f1b86a" stroke="#15243a" stroke-width="4"/>
+</svg>

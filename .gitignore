@@ -1,0 +1,13 @@
+# Exported source chat and local-only artifacts
+export/
+.playwright-mcp/
+preview-*.png
+
+# Local runtime and tooling state
+.DS_Store
+.env
+.env.*
+node_modules/
+dist/
+coverage/
+.docker/
