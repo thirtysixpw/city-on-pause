@@ -11,3 +11,11 @@ node_modules/
 dist/
 coverage/
 .docker/
+
+# LaTeX build artifacts
+reports/*.aux
+reports/*.log
+reports/*.out
+reports/*.toc
+reports/*.lof
+reports/*.lot
