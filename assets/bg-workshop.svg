@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice">
+  <defs><linearGradient id="wall" x2="0" y2="1"><stop stop-color="#293743"/><stop offset="1" stop-color="#101a25"/></linearGradient></defs>
+  <rect width="1600" height="900" fill="url(#wall)"/><path d="M0 650h1600v250H0z" fill="#0a111b"/><path d="M170 125h560v410H170z" fill="#121c29" stroke="#8cc9cb" stroke-opacity=".45" stroke-width="6"/><path d="M210 165h480v330H210z" fill="#0c1522"/>
+  <g stroke="#f1b86a" stroke-width="6" fill="none" opacity=".72"><path d="M250 430 390 300l130 70 120-140"/><path d="M390 300v-90M520 370v-110M640 230v-75"/><circle cx="250" cy="430" r="14"/><circle cx="390" cy="300" r="14"/><circle cx="520" cy="370" r="14"/><circle cx="640" cy="230" r="14"/></g>
+  <path d="M860 140h560v80H860zM900 295h470v58H900zM950 430h360v45H950z" fill="#f1b86a" opacity=".16"/><g fill="#1c2b3a" stroke="#8cc9cb" stroke-opacity=".28" stroke-width="4"><path d="M820 610h240v110H820z"/><path d="M1120 575h310v145h-310z"/></g><path d="M90 780h1420" stroke="#f1b86a" stroke-opacity=".35" stroke-width="3" stroke-dasharray="18 18"/>
+</svg>
