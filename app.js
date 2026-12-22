@@ -165,7 +165,7 @@ function renderLine(line) {
   $("advance-line").hidden = false;
   $("advance-line").textContent = "Далее";
   const wasSeen = seen(line.id);
-  $("skip-line").disabled = !wasSeen;
+  $("skip-line").disabled = !wasSeen || !state.settings.skipRead;
   $("dialogue-text").textContent = "";
   const speed = Number(state.settings.textSpeed);
   if (speed === 0 || wasSeen) {
@@ -266,8 +266,7 @@ function closeDrawer(id) { $(id).classList.remove("is-open"); $(id).setAttribute
 
 $("advance-line").addEventListener("click", () => state.ending ? resetGame() : advance());
 $("skip-line").addEventListener("click", () => {
-  if (!seen(currentLine().id)) return;
-  state.settings.skipRead = true;
+  if (!state.settings.skipRead || !seen(currentLine().id)) return;
   advance();
   while (!state.ending && currentNode() && state.lineIndex < currentNode().lines.length - 1 && seen(currentLine().id)) {
     advance();
@@ -285,7 +284,7 @@ document.querySelectorAll(".drawer").forEach(drawer => drawer.addEventListener("
 $("text-speed").value = String(state.settings.textSpeed); $("auto-forward").checked = state.settings.autoForward; $("skip-read").checked = state.settings.skipRead; $("toggle-auto").classList.toggle("is-active", state.settings.autoForward);
 $("text-speed").addEventListener("change", event => { state.settings.textSpeed = Number(event.target.value); persist(false); render(); });
 $("auto-forward").addEventListener("change", event => { state.settings.autoForward = event.target.checked; $("toggle-auto").classList.toggle("is-active", state.settings.autoForward); persist(false); });
-$("skip-read").addEventListener("change", event => { state.settings.skipRead = event.target.checked; persist(false); });
+$("skip-read").addEventListener("change", event => { state.settings.skipRead = event.target.checked; persist(false); render(); });
 document.addEventListener("keydown", event => { if (["INPUT", "SELECT", "TEXTAREA"].includes(document.activeElement?.tagName)) return; if (event.key === " " || event.key === "Enter") { event.preventDefault(); state.ending ? resetGame() : advance(); } if (event.key.toLowerCase() === "s") persist(true); if (event.key.toLowerCase() === "h") openDrawer("backlog-drawer"); if (event.key === "Escape") document.querySelectorAll(".drawer.is-open").forEach(drawer => closeDrawer(drawer.id)); });
 
 render();
