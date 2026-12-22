@@ -28,7 +28,7 @@ https://github.com/thirtysixpw/city-on-pause
 - Пояснительная записка: `https://github.com/thirtysixpw/city-on-pause/blob/main/reports/explanatory-note.pdf`
 - Руководство оператора: `https://github.com/thirtysixpw/city-on-pause/blob/main/reports/operator-manual.pdf`
 - Программа и методика испытаний: `https://github.com/thirtysixpw/city-on-pause/blob/main/reports/test-methodology.pdf`
-- Google Документ: `вставить ссылку на Google Документ с идеей проекта`
+- Google Документ: https://docs.google.com/document/d/1mnypLRcJnJKARyfAFZWLYjSXyVp4G7-ymFzBH0MWWuk/edit?usp=sharing
 
 Исходники LaTeX и список незаполненных данных: `https://github.com/thirtysixpw/city-on-pause/tree/main/reports`
 
@@ -39,4 +39,4 @@ https://github.com/thirtysixpw/city-on-pause
 
 ## Примечание
 
-Перед отправкой проверь, что PDF-файлы загружены в каталог `reports/`, репозиторий опубликован под именем `city-on-pause`, домен доступен по HTTPS, а в Google Документ вставлена ссылка на идею проекта.
+Перед отправкой проверь, что PDF-файлы загружены в каталог `reports/`, репозиторий опубликован под именем `city-on-pause`, домен доступен по HTTPS, а доступ к Google Документу открыт руководителю.
