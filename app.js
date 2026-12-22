@@ -138,10 +138,10 @@ function render() {
 
 function renderCharacters(characterIds, node = {}, line = {}) {
   const stage = $("character-stage");
-  stage.dataset.count = String(characterIds.length);
-  stage.replaceChildren(...characterIds.map(id => {
+  const visibleCharacterIds = characterIds.filter(id => window.STORY.characters[id]?.portrait);
+  stage.dataset.count = String(visibleCharacterIds.length);
+  stage.replaceChildren(...visibleCharacterIds.map(id => {
     const character = window.STORY.characters[id];
-    if (!character?.portrait) return document.createElement("span");
     const expression = id === line.speaker ? (line.expression || node.expressions?.[id] || "neutral") : (node.expressions?.[id] || "neutral");
     const image = document.createElement("img"); image.className = "character-portrait"; image.src = character.expressions?.[expression] || character.portrait; image.alt = `${character.name}, ${character.role}, ${expression}`; image.dataset.tone = character.tone; image.dataset.expression = expression; return image;
   }));
