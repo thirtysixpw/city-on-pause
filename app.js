@@ -19,8 +19,18 @@ let revealTimer = null;
 let autoTimer = null;
 let revealed = false;
 let activeLineId = null;
+let toastTimer = null;
 
 const $ = (id) => document.getElementById(id);
+
+function toast(message) {
+  const element = $("toast");
+  if (!element) return;
+  element.textContent = message;
+  element.classList.add("show");
+  if (toastTimer) window.clearTimeout(toastTimer);
+  toastTimer = window.setTimeout(() => element.classList.remove("show"), 2200);
+}
 
 function loadState() {
   try {
@@ -49,13 +59,54 @@ function saveLineToHistory(line) {
 
 function applyEffect(effect = {}) {
   if (effect.flag) state.variables.flags[effect.flag] = true;
-  if (effect.clue && !state.variables.clues.includes(effect.clue)) state.variables.clues.push(effect.clue);
+  if (effect.clue && !state.variables.clues.includes(effect.clue)) {
+    state.variables.clues.push(effect.clue);
+    toast("Новая зацепка сохранена");
+  }
 }
 
 function conditionPasses(condition) {
   if (!condition) return true;
   if (condition.flag) return Boolean(state.variables.flags[condition.flag]);
   return true;
+}
+
+function loopCopy() {
+  const flags = state.variables.flags;
+  const clues = state.variables.clues.length;
+  if (state.cycle === 1) {
+    if (!clues) return "Первый проход. Часы, телефон и маршрут оставляют следы, если идти за ними внимательно.";
+    if (flags.hasAddress && !flags.foundControl) return "Адрес найден. Схема за мастерской должна связать разрозненные следы.";
+    if (clues >= 3) return `Первый проход. Уже ${clues} следа складываются в маршрут, но утро ещё не договорило.`;
+    return `Первый проход. Найдено ${clues} следа. Следующий разговор может связать их.`;
+  }
+  if (state.cycle === 2) {
+    if (flags.foundControl && clues >= 5) return "Второй проход. Все линии уже сходились в одном месте. Теперь важно понять, что изменилось в людях.";
+    if (clues >= 4) return "Второй проход. Почти весь маршрут собран. Один разговор всё ещё может изменить утро.";
+    if (flags.talkedMira || flags.trustedLev) return "Второй проход. Люди начинают помнить больше, чем должны. Сравните их слова.";
+    return "Второй проход. Память стала маршрутом. Проверьте места, которые в прошлый раз прошли мимо.";
+  }
+  if (flags.foundControl && clues >= 5) return "Третий проход. Все линии сходятся в знакомом месте. Осталось принять решение.";
+  return `Третий проход. Последний маршрут складывается из ${clues} сохранённых следов.`;
+}
+
+function visitedLocationCount() {
+  const locations = new Set();
+  for (const item of state.history) {
+    for (const node of Object.values(window.STORY.nodes)) {
+      if (node.lines?.some(line => line.id === item.id)) locations.add(node.locationId);
+    }
+  }
+  return locations.size;
+}
+
+function journeyProgress() {
+  const flags = state.variables.flags;
+  const clues = state.variables.clues.length;
+  if (flags.foundControl) return "Состояние маршрута: узел найден";
+  if (flags.hasAddress || flags.knowsWorkshop || clues >= 3) return "Состояние маршрута: направление найдено";
+  if (clues > 0) return "Состояние маршрута: первый след сохранён";
+  return "Состояние маршрута: первый след";
 }
 
 function render() {
@@ -74,11 +125,15 @@ function render() {
   $("map-time").textContent = node.time;
   $("loop-number").textContent = `${String(state.cycle).padStart(2, "0")} / 03`;
   $("loop-progress").style.width = `${Math.min(100, state.cycle / 3 * 100)}%`;
-  $("loop-copy").textContent = state.cycle === 1 ? "Первый проход. Пока город не знает, что повторяется." : state.cycle === 2 ? "Второй проход. Память стала маршрутом." : "Третий проход. Остался один выбор.";
+  $("loop-copy").textContent = loopCopy();
+  $("finish-loop").textContent = state.cycle < 3 ? "Сохранить следы и продолжить" : "Довести утро до конца";
+  $("finish-loop").title = "Перезапуск сохранит собранные следы и решения";
   renderCharacters(node.characters, node, line);
   renderMemory();
   renderLocations(node.locationId);
   renderLine(line);
+  $("journey-progress").textContent = journeyProgress();
+  $("map-progress").textContent = `Маршрут открыт на ${visitedLocationCount()} из 4 мест`;
 }
 
 function renderCharacters(characterIds, node = {}, line = {}) {
@@ -189,6 +244,8 @@ function renderEnding() {
   $("dialogue-text").textContent = ending.text;
   renderCharacters(ending.characters, ending, { speaker: ending.speaker, expression: ending.expressions?.[ending.speaker] }); renderMemory(); renderLocations("square");
   $("choices").replaceChildren(); $("advance-line").hidden = false; $("advance-line").textContent = "Начать новую игру"; $("finish-loop").textContent = "Начать новую игру";
+  $("journey-progress").textContent = "Состояние маршрута: утро получило ответ";
+  $("map-progress").textContent = "Маршрут завершён";
   activeLineId = null; revealed = true;
 }
 
